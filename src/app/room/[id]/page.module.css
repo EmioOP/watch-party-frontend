@@ -1,0 +1,102 @@
+.centered {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+}
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loadingMsg { color: var(--muted); font-size: 14px; }
+.errorMsg { color: var(--red); font-size: 15px; }
+.backBtn {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); border-radius: var(--radius); padding: 10px 20px; font-size: 14px;
+}
+
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; border-bottom: 1px solid var(--border);
+  background: var(--surface); gap: 16px;
+}
+.headerLeft, .headerRight { display: flex; align-items: center; gap: 10px; min-width: 140px; }
+.headerRight { justify-content: flex-end; }
+.brandMark { font-size: 20px; }
+.brand { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--accent); }
+.headerCenter { display: flex; align-items: center; gap: 10px; }
+.roomLabel { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.roomCode {
+  font-family: monospace; font-size: 16px; letter-spacing: 3px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 12px;
+}
+.copyBtn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); border-radius: 6px; padding: 4px 12px;
+  font-size: 12px; transition: all 0.15s;
+}
+.copyBtn:hover { border-color: var(--accent); color: var(--accent); }
+.leaveBtn {
+  background: transparent; border: 1px solid rgba(232,74,74,0.3);
+  color: var(--red); border-radius: 8px; padding: 8px 16px;
+  font-size: 13px; transition: all 0.15s;
+}
+.leaveBtn:hover { background: rgba(232,74,74,0.1); }
+
+.layout { flex: 1; display: flex; overflow: hidden; }
+.playerCol { flex: 1; padding: 20px; display: flex; align-items: flex-start; }
+.playerCol > * { width: 100%; }
+
+.sidebar {
+  width: 280px; min-width: 280px;
+  border-left: 1px solid var(--border);
+  padding: 20px 16px; display: flex;
+  flex-direction: column; gap: 16px; overflow-y: auto;
+}
+
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.panelTitle { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+
+.userList { display: flex; flex-direction: column; gap: 10px; }
+.userRow { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #0a0a0c; font-weight: 700; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.userName { font-size: 14px; font-weight: 500; flex: 1; }
+.youBadge { font-size: 11px; color: var(--muted); font-weight: 400; }
+.onlineDot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+.waiting {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 0; color: var(--muted); font-size: 13px; text-align: center;
+}
+.waitingHint { font-size: 12px; opacity: 0.6; }
+.waitingDots { display: flex; gap: 5px; }
+.waitingDots span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--muted); animation: blink 1.2s infinite;
+}
+.waitingDots span:nth-child(2) { animation-delay: 0.2s; }
+.waitingDots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+.syncStatus { font-size: 13px; border-radius: 8px; padding: 10px 12px; font-weight: 500; }
+.syncOk      { background: rgba(74,232,122,0.08); color: var(--green); border: 1px solid rgba(74,232,122,0.2); }
+.syncWaiting { background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid var(--border); }
+
+@media (max-width: 768px) {
+  .layout   { flex-direction: column; }
+  .sidebar  { width: 100%; min-width: unset; border-left: none; border-top: 1px solid var(--border); }
+  .playerCol { padding: 12px; }
+  .headerCenter .roomLabel { display: none; }
+}
